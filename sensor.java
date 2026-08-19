@@ -37,3 +37,5 @@ public abstract class Sensor {
         return activo ? "Operativo" : "Inactivo";
     }
 }
+
+
