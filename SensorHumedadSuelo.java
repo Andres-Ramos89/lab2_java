@@ -14,6 +14,11 @@ public class SensorHumedadSuelo extends Sensor {
         return this.ultimaHumedadPct;
     }
 
+    @Override
+    public boolean esCritico() {
+        return isActivo() && ultimaHumedadPct < 20.0;
+    }
+
     public double getUltimaHumedadPct() {
         return ultimaHumedadPct;
     }
