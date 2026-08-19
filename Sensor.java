@@ -16,6 +16,7 @@ public abstract class Sensor {
     }
 
     public abstract double tomarLectura();
+    public abstract boolean esCritico();
 
     public String getId() {
         return id;
@@ -37,5 +38,3 @@ public abstract class Sensor {
         return activo ? "Operativo" : "Inactivo";
     }
 }
-
-
