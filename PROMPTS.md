@@ -35,3 +35,9 @@ Análisis de Concurrencia y Mantenibilidad
 Visibilidad en Memoria y Cache de Hilos: Si un hilo invoca setActivo(false) mientras otro en paralelo ejecuta evaluarEstado(), ¿qué garantiza en el Java Memory Model (JMM) que el segundo hilo lea el valor actualizado en RAM y no de una copia obsoleta en la caché del CPU?
 
 Inmutabilidad e Identidad: Los atributos id y ubicacion representan la identidad física. Al omitir el modificador final, ¿qué previene una reasignación accidental?
+
+Preguntas Guía:
+
+¿Qué modificador garantiza la visibilidad entre hilos sin sobrecarga de sincronización pesada?
+
+¿Qué atributos deberían ser estrictamente final tras la construcción del objeto?
