@@ -41,3 +41,28 @@ Preguntas Guía:
 ¿Qué modificador garantiza la visibilidad entre hilos sin sobrecarga de sincronización pesada?
 
 ¿Qué atributos deberían ser estrictamente final tras la construcción del objeto?
+
+
+HITO 2: Herencia y Especialización Polimórfica
+Consulta del Estudiante:
+"¿Cómo gestiona Java el despacho dinámico de métodos (Polimorfismo) internamente a diferencia de las tablas virtuales (vtable) de C++ y qué riesgos de memoria desaparecen con el Garbage Collector?"
+
+Respuesta Socrática de la IA:
+Análisis de Despacho Dinámico: JVM vs. Layout C++
+
+C++ Layout:
+Objeto en Heap -> [ vptr ] -> [ vtable ] -> Direcciones directas a función
+
+Java Layout (JVM HotSpot):
+Objeto en Heap -> [ Mark Word | Klass Word ] -> [ InstanceKlass ] -> vtable / itable
+
+Puntos Clave Discutidos:
+
+En C++, los punteros virtuales se resuelven mediante offsets directos compilados. En Java, la JVM utiliza bytecodes (invokevirtual, invokeinterface) y aplica JIT Inlining para eliminar el costo de la indirección cuando detecta invocaciones monomórficas.
+
+Riesgos eliminados: Dangling pointers, Use-After-Free y Double Free desaparecen debido a las referencias opacas y al rastreo automático por GC Roots.
+
+Anotaciones y Refactorización Aplicada:
+Se implementaron las clases SensorHumedadSuelo y SensorTemperatura heredando de Sensor.
+
+Se anotaron explícitamente las sobreescrituras con @Override y se simularon rangos aleatorios usando ThreadLocalRandom.
