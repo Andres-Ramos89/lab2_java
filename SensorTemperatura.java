@@ -14,6 +14,11 @@ public class SensorTemperatura extends Sensor {
         return this.ultimaTempCelsius;
     }
 
+    @Override
+    public boolean esCritico() {
+        return isActivo() && ultimaTempCelsius > 38.0;
+    }
+
     public double getUltimaTempCelsius() {
         return ultimaTempCelsius;
     }
