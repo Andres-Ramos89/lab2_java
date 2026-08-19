@@ -66,3 +66,30 @@ Anotaciones y Refactorización Aplicada:
 Se implementaron las clases SensorHumedadSuelo y SensorTemperatura heredando de Sensor.
 
 Se anotaron explícitamente las sobreescrituras con @Override y se simularon rangos aleatorios usando ThreadLocalRandom.
+
+HITO 3: Procesamiento Polimórfico en Colecciones e Inspección Arquitectónica
+Consulta del Estudiante:
+"¿Mi implementación cumple con el Principio de Abierto/Cerrado (OCP) de SOLID si mañana la empresa decide integrar Sensores de Calidad del Aire?"
+
+Respuesta Socrática de la IA:
+Code Review: Violación de OCP y Acoplamiento Rígido
+
+Violación de OCP: El método obtenerSensoresCriticos() usa cadenas de instanceof para verificar umbrales específicos (lectura < 20.0, lectura > 38.0). Si se agrega un SensorCalidadAire, será necesario modificar EstacionMonitoreo.
+
+Fuga de Encapsulamiento: El método getSensores() retorna directamente la lista mutable interna, permitiendo que clientes externos eliminen o alteren sensores sin control.
+
+[ DISEÑO INCORRECTO: Acoplamiento Rígido - Violación de OCP ]
+EstacionMonitoreo ──(instanceof)──> SensorHumedadSuelo (Umbral < 20.0)
+                  ──(instanceof)──> SensorTemperatura  (Umbral > 38.0)
+
+[ DISEÑO CORRECTO: Abstracción Polimórfica - OCP Cumplido ]
+EstacionMonitoreo ──(esCritico())──> Sensor (Contrato Polimórfico)
+                                      ├── SensorHumedadSuelo
+                                      └── SensorTemperatura
+
+Pregunta Guía:En lugar de que EstacionMonitoreo pregunte "¿qué tipo de sensor eres para revisar tu umbral?", ¿qué método en Sensor aplicaría el principio 
+"Don't Ask, Tell"?
+
+Anotaciones y Refactorización Aplicada:Se añadió el método abstracto public abstract boolean esCritico() en la clase Sensor.  Cada clase concreta encapsuló sus propias reglas de negocio y umbrales críticos.
+
+Se refactorizó EstacionMonitoreo para llamar a sensor.esCritico(), eliminando por completo los bloques instanceof y cumpliendo con el Principio Abierto/Cerrado (OCP).  Se envolvieron los retornos de listas en Collections.unmodifiableList() para proteger el encapsulamiento.
